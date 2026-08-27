@@ -1,0 +1,118 @@
+/* Estilo Arquivo de Oficina: superfícies minerais, grafite, cobre e fichas táteis de alta legibilidade. */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --background: oklch(0.968 0.009 85);
+  --foreground: oklch(0.29 0.04 164);
+  --card: oklch(0.975 0.008 84);
+  --card-foreground: oklch(0.29 0.04 164);
+  --popover: oklch(0.975 0.008 84);
+  --popover-foreground: oklch(0.29 0.04 164);
+  --primary: oklch(0.35 0.057 165);
+  --primary-foreground: oklch(0.985 0.004 90);
+  --secondary: oklch(0.925 0.014 88);
+  --secondary-foreground: oklch(0.35 0.057 165);
+  --muted: oklch(0.931 0.011 88);
+  --muted-foreground: oklch(0.5 0.025 162);
+  --accent: oklch(0.925 0.014 88);
+  --accent-foreground: oklch(0.29 0.04 164);
+  --destructive: oklch(0.54 0.14 35);
+  --destructive-foreground: oklch(0.98 0.004 85);
+  --border: oklch(0.77 0.019 161 / 0.38);
+  --input: oklch(0.77 0.019 161 / 0.38);
+  --ring: oklch(0.61 0.113 42);
+}
+
+.dark {
+  --background: oklch(0.225 0.03 164);
+  --foreground: oklch(0.955 0.008 90);
+  --card: oklch(0.275 0.034 164);
+  --card-foreground: oklch(0.955 0.008 90);
+  --popover: oklch(0.275 0.034 164);
+  --popover-foreground: oklch(0.955 0.008 90);
+  --primary: oklch(0.7 0.11 43);
+  --primary-foreground: oklch(0.225 0.03 164);
+  --secondary: oklch(0.32 0.03 164);
+  --secondary-foreground: oklch(0.92 0.008 90);
+  --muted: oklch(0.32 0.03 164);
+  --muted-foreground: oklch(0.75 0.017 159);
+  --accent: oklch(0.32 0.03 164);
+  --accent-foreground: oklch(0.96 0.008 90);
+  --destructive: oklch(0.67 0.15 36);
+  --destructive-foreground: oklch(0.98 0.004 85);
+  --border: oklch(0.92 0.01 90 / 0.15);
+  --input: oklch(0.92 0.01 90 / 0.15);
+  --ring: oklch(0.7 0.11 43);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground;
+    min-width: 320px;
+    font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [type="button"]:not(:disabled), [type="submit"]:not(:disabled), [type="reset"]:not(:disabled), a[href], select:not(:disabled), input:not(:disabled) { @apply cursor-pointer; }
+  ::selection { background: rgba(199, 102, 60, 0.25); color: #183c35; }
+}
+
+@layer components {
+  .font-display { font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; }
+  .section-kicker { color: #c7663c; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.18em; line-height: 1; text-transform: uppercase; }
+  .vault-grid { background-image: linear-gradient(rgba(24, 60, 53, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 60, 53, 0.035) 1px, transparent 1px); background-size: 34px 34px; }
+  .dark .vault-grid { background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px); }
+  .catalog-workbench, .archive-table { position: relative; }
+  .catalog-workbench::before, .archive-table::before { content: "FICHA DE ARQUIVO"; position: absolute; z-index: 5; top: 0; right: 22px; padding: 0.42rem 0.72rem; background: #c7663c; color: #fffaf4; font-size: 0.54rem; font-weight: 700; letter-spacing: 0.15em; line-height: 1; }
+  .catalog-workbench::before { content: "BAIA DE ENVIO"; }
+  .catalog-card { position: relative; overflow: hidden; }
+  .catalog-card::before { content: ""; position: absolute; top: 0; right: 0; width: 24px; height: 24px; border-left: 1px solid rgba(199, 102, 60, 0.7); border-bottom: 1px solid rgba(199, 102, 60, 0.7); background: rgba(199, 102, 60, 0.08); }
+  .archive-status { position: relative; }
+  .archive-status::after { content: ""; position: absolute; bottom: 0; left: 0; width: 46px; height: 2px; background: #c7663c; }
+  .file-row { transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .file-row:hover { background: rgba(224, 224, 211, 0.4); transform: translateX(2px); }
+  .dark .file-row:hover { background: rgba(255, 255, 255, 0.045); }
+  button, [role="button"] { transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+  button:active:not(:disabled), [role="button"]:active:not([aria-disabled="true"]) { transform: scale(0.97); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #root > div { animation: surface-in 260ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  @keyframes surface-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+}
+
+@media (max-width: 640px) {
+  .vault-grid { background-size: 24px 24px; }
+}
