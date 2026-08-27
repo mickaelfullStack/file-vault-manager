@@ -1,3 +1,29 @@
+
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": ".",
+      "framework": "vite",
+      "installCommand": "pnpm install",
+      "buildCommand": "pnpm build",
+      "outputDirectory": "dist/public"
+    },
+    "backend": {
+      "root": "backend",
+      "entrypoint": "main:app",
+      "installCommand": "pip install -r requirements.txt"
+    }
+  },
+  "rewrites": [
+    { "source": "/upload", "destination": { "service": "backend" } },
+    { "source": "/files", "destination": { "service": "backend" } },
+    { "source": "/files/(.* )", "destination": { "service": "backend" } },
+    { "source": "/uploads/(.*)", "destination": { "service": "backend" } },
+    { "source": "/health", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
