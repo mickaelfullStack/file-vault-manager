@@ -1,4 +1,4 @@
-"""File Vault Manager — API FastAPI para armazenamento local de arquivos."""
+"""File Vault Manager — API FastAPI para armazenamento de arquivos."""
 
 from __future__ import annotations
 
@@ -15,7 +15,11 @@ from fastapi.staticfiles import StaticFiles
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-UPLOAD_DIR = PROJECT_ROOT / "uploads"
+# O filesystem do Vercel é somente leitura. Em produção, /tmp evita a falha de
+# inicialização, mas é temporário: use Vercel Blob, S3, R2 ou Supabase Storage
+# para persistência real de uploads.
+default_upload_directory = "/tmp/uploads" if os.getenv("VERCEL") else str(PROJECT_ROOT / "uploads")
+UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", default_upload_directory))
 FRONTEND_DIST_DIR = PROJECT_ROOT / "dist" / "public"
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "100"))
 MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
@@ -42,7 +46,7 @@ app.add_middleware(
     expose_headers=["Content-Disposition"],
 )
 
-# Exposição direta dos arquivos, conforme a estrutura /uploads na raiz do projeto.
+# Exposição direta dos arquivos. Em Vercel, os arquivos em /tmp são temporários.
 app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 
 
@@ -99,7 +103,7 @@ def health_check() -> dict[str, str]:
 async def upload_file(
     file: Annotated[UploadFile, File(description="Arquivo a ser armazenado")],
 ) -> dict[str, str | int]:
-    """Recebe um arquivo multipart e o armazena em uploads/ sem sobrescrever arquivos."""
+    """Recebe um arquivo multipart e o armazena sem sobrescrever arquivos."""
     filename = safe_filename(file.filename)
     destination: Path | None = None
     stream = None
